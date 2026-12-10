@@ -5,8 +5,8 @@
 The official list of plugins for **[LightCreator](https://github.com/michalsarna/LightCreator)**,
 **[MillCreator](https://github.com/michalsarna/MillCreator)**, **[PenCreator](https://github.com/michalsarna/PenCreator)** and
 **[BaseCreator](https://github.com/michalsarna/baseCreator/blob/main/docs/BaseCreator.md)** (programs on [baseCreator](https://github.com/michalsarna/baseCreator)). A plugin adds clipart, machine presets,
-translations, importers of other file formats, **generators of shapes** (a form that makes a drawing) or **G-code
-postprocessors** to every program that can use it.
+translations, importers of other file formats, **generators of shapes** (a form that makes a drawing), **G-code
+postprocessors** or **product previews** (the drawing on a T-shirt) to every program that can use it.
 
 ## Using plugins
 
@@ -20,6 +20,7 @@ plugin is downloaded from this site, its checksum is checked, and it is ready in
 | a generator | **File → Import → Generate shape…** |
 | an importer | **File → Import → Import with a plugin…**, Open, or drag and drop a file |
 | a postprocessor | chosen in the Plugins window; used by **Export G-code…** (BaseCreator has no G-code: there it can be installed, but does nothing) |
+| a product preview | **View → Product preview…** (LightCreator and PenCreator): a tab with the product and the objects of the drawing on it |
 | presets, clipart, translations | in the usual lists (adding a device, the clipart gallery, the interface) |
 
 Checking for updates at the start of a program is **off** unless you switch it on in the Plugins window. Nothing is
@@ -42,6 +43,7 @@ See the table on **https://michalsarna.github.io/baseCreator-plugins/** (built f
 | [`pcb-kicad`](plugins/pcb-kicad) | circuit boards: a KiCad board (`.kicad_pcb`): outline, copper, holes, silkscreen in one go (needs baseCreator 1.15.0) |
 | [`pcb-eagle`](plugins/pcb-eagle) | circuit boards: an EAGLE / Fusion Electronics board (`.brd`) (needs baseCreator 1.6.0) |
 | [`pcb-easyeda`](plugins/pcb-easyeda) | circuit boards: an EasyEDA Standard PCB document (`.json`) (needs baseCreator 1.6.0) |
+| [`garments`](plugins/garments) | (LightCreator and PenCreator) the drawing on a T-shirt, a sweatshirt or a hoodie (with a front pocket or a zip) before you make it: front and back side by side in true size XXS–XXXL, the sleeves and the hood, the colours of the garment and of every object, the sizes shown (needs baseCreator 3.7.0) |
 | [`fractals`](plugins/fractals) | Sierpinski triangle and carpet, Koch snowflake, Hilbert and dragon curves, Pythagoras tree |
 | [`shape-generators`](plugins/shape-generators) | holes on a circle, a spur gear |
 | [`xy-points-importer`](plugins/xy-points-importer) | reads text files of `x,y` points |
@@ -61,7 +63,7 @@ works, send it here as a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)). Ques
 ## Po polsku
 
 To oficjalna lista wtyczek do LightCreatora, MillCreatora, PenCreatora i BaseCreatora. W programie otwórz **Settings → Plugins… →
-Official plugins** i naciśnij **Check for updates**: zobaczysz wszystkie wtyczki (także dla innych programów), a
+Official plugins** i naciśnij **Check for updates**: zobaczysz wszystkie wtyczki (np. **Koszulki i bluzy**: projekt na koszulce lub bluzie, Widok → Podgląd na produkcie) (także dla innych programów), a
 **Install** pobiera wtyczkę (z sumą kontrolną) do wspólnego folderu wszystkich programów, **Update** aktualizuje. Sprawdzanie
 aktualizacji przy starcie jest domyślnie wyłączone.
 

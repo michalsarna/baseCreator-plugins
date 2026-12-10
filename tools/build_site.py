@@ -59,7 +59,7 @@ def build_zip(folder, dest):
 
 
 def provides(m):
-    names = [("presets", "presets"), ("clipart", "clipart"), ("texts", "translations"), ("data", "data files"), ("importers", "importers"), ("generators", "generators"), ("postprocessors", "postprocessors")]
+    names = [("presets", "presets"), ("clipart", "clipart"), ("texts", "translations"), ("data", "data files"), ("importers", "importers"), ("generators", "generators"), ("postprocessors", "postprocessors"), ("mockups", "product previews")]
     return [label for key, label in names if m.get(key)]
 
 

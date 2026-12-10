@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "id": "garments",
+  "name": "T-shirts and hoodies",
+  "version": "1.0.0",
+  "min_base": "3.7.0",
+  "author": "Michał Sarna",
+  "license": "MIT OR Apache-2.0",
+  "description": "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.",
+  "programs": [
+    "lightcreator",
+    "pencreator"
+  ],
+  "mockups": [
+    {
+      "id": "garment",
+      "name": "T-shirt or hoodie",
+      "description": "The front and the back, the sleeves and the hood of a garment in true size.",
+      "script": "garment.rhai",
+      "params": [
+        {
+          "id": "garment",
+          "label": "Garment",
+          "kind": "choice",
+          "default": "T-shirt",
+          "options": [
+            "T-shirt",
+            "Sweatshirt",
+            "Hoodie"
+          ]
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "kind": "choice",
+          "default": "M",
+          "options": [
+            "XXS",
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL",
+            "XXXL"
+          ]
+        },
+        {
+          "id": "pocket",
+          "label": "Front pocket",
+          "kind": "bool",
+          "default": false,
+          "show": {
+            "garment": [
+              "Sweatshirt",
+              "Hoodie"
+            ]
+          }
+        },
+        {
+          "id": "zip",
+          "label": "Zip",
+          "kind": "bool",
+          "default": false,
+          "show": {
+            "garment": [
+              "Sweatshirt",
+              "Hoodie"
+            ]
+          }
+        },
+        {
+          "id": "view",
+          "label": "View",
+          "kind": "choice",
+          "default": "Front and back",
+          "options": [
+            "Front and back",
+            "Front",
+            "Back"
+          ]
+        },
+        {
+          "id": "sleeves",
+          "label": "Objects on the sleeves",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "id": "hood",
+          "label": "Objects on the hood",
+          "kind": "bool",
+          "default": false,
+          "show": {
+            "garment": [
+              "Hoodie"
+            ]
+          }
+        },
+        {
+          "id": "dims",
+          "label": "Show the sizes",
+          "kind": "bool",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "texts": {
+    "pl": {
+      "T-shirts and hoodies": "Koszulki i bluzy",
+      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Zobacz projekt na koszulce, bluzie lub bluzie z kapturem, zanim go zrobisz: Widok → Podgląd na produkcie. Przód i tył obok siebie, w prawdziwym rozmiarze od XXS do XXXL, w kolorze ubrania; przeciągnij obiekty rysunku tam, gdzie mają być, także na rękawy i kaptur, i nadaj im kolory. Bluza może mieć kieszeń z przodu albo zamek; można pokazać wymiary. To typowe wymiary unisex: marki różnią się o kilka centymetrów.",
+      "T-shirt or hoodie": "Koszulka lub bluza",
+      "The front and the back, the sleeves and the hood of a garment in true size.": "Przód i tył, rękawy i kaptur ubrania w prawdziwym rozmiarze.",
+      "Garment": "Ubranie",
+      "T-shirt": "Koszulka",
+      "Sweatshirt": "Bluza",
+      "Hoodie": "Bluza z kapturem",
+      "Size": "Rozmiar",
+      "Front pocket": "Kieszeń z przodu",
+      "Zip": "Zamek (rozpinana)",
+      "View": "Widok",
+      "Front and back": "Przód i tył",
+      "Front": "Przód",
+      "Back": "Tył",
+      "Objects on the sleeves": "Obiekty na rękawach",
+      "Objects on the hood": "Obiekty na kapturze",
+      "Show the sizes": "Pokaż wymiary",
+      "Left sleeve": "Lewy rękaw",
+      "Right sleeve": "Prawy rękaw",
+      "Hood": "Kaptur"
+    },
+    "de": {
+      "T-shirts and hoodies": "T-Shirts und Hoodies",
+      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Sehen Sie das Motiv auf einem T-Shirt, Sweatshirt oder Hoodie, bevor Sie es machen: Ansicht → Produktvorschau. Vorder- und Rückseite nebeneinander, in echter Größe von XXS bis XXXL, in der Farbe des Kleidungsstücks; ziehen Sie die Objekte der Zeichnung an ihren Platz, auch auf die Ärmel und die Kapuze, und geben Sie ihnen Farben. Ein Sweatshirt oder Hoodie kann eine Fronttasche oder einen Reißverschluss haben; die Maße lassen sich zeigen. Es sind übliche Unisex-Maße: Marken weichen um einige Zentimeter ab.",
+      "T-shirt or hoodie": "T-Shirt oder Hoodie",
+      "The front and the back, the sleeves and the hood of a garment in true size.": "Vorder- und Rückseite, Ärmel und Kapuze eines Kleidungsstücks in echter Größe.",
+      "Garment": "Kleidungsstück",
+      "T-shirt": "T-Shirt",
+      "Sweatshirt": "Sweatshirt",
+      "Hoodie": "Hoodie",
+      "Size": "Größe",
+      "Front pocket": "Fronttasche",
+      "Zip": "Reißverschluss",
+      "View": "Ansicht",
+      "Front and back": "Vorne und hinten",
+      "Front": "Vorne",
+      "Back": "Hinten",
+      "Objects on the sleeves": "Objekte auf den Ärmeln",
+      "Objects on the hood": "Objekte auf der Kapuze",
+      "Show the sizes": "Maße zeigen",
+      "Left sleeve": "Linker Ärmel",
+      "Right sleeve": "Rechter Ärmel",
+      "Hood": "Kapuze"
+    },
+    "it": {
+      "T-shirts and hoodies": "T-shirt e felpe",
+      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Guarda il disegno su una T-shirt, una felpa o una felpa con cappuccio prima di realizzarlo: Visualizza → Anteprima sul prodotto. Davanti e dietro affiancati, in dimensione reale da XXS a XXXL, nel colore del capo; trascina gli oggetti del disegno al loro posto, anche sulle maniche e sul cappuccio, e dai loro i colori. Una felpa può avere una tasca davanti o una cerniera; le misure si possono mostrare. Sono misure unisex tipiche: le marche differiscono di qualche centimetro.",
+      "T-shirt or hoodie": "T-shirt o felpa",
+      "The front and the back, the sleeves and the hood of a garment in true size.": "Il davanti e il dietro, le maniche e il cappuccio di un capo in dimensione reale.",
+      "Garment": "Capo",
+      "T-shirt": "T-shirt",
+      "Sweatshirt": "Felpa",
+      "Hoodie": "Felpa con cappuccio",
+      "Size": "Taglia",
+      "Front pocket": "Tasca davanti",
+      "Zip": "Cerniera",
+      "View": "Vista",
+      "Front and back": "Davanti e dietro",
+      "Front": "Davanti",
+      "Back": "Dietro",
+      "Objects on the sleeves": "Oggetti sulle maniche",
+      "Objects on the hood": "Oggetti sul cappuccio",
+      "Show the sizes": "Mostra le misure",
+      "Left sleeve": "Manica sinistra",
+      "Right sleeve": "Manica destra",
+      "Hood": "Cappuccio"
+    },
+    "fi": {
+      "T-shirts and hoodies": "T-paidat ja hupparit",
+      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Katso kuva T-paidalla, collegepaidalla tai hupparilla ennen kuin teet sen: Näytä → Esikatselu tuotteella. Etu- ja takapuoli vierekkäin, todellisessa koossa XXS:stä XXXL:ään, vaatteen värisenä; vedä piirroksen objektit paikoilleen, myös hihoihin ja hupulle, ja anna niille värit. Collegepaidassa tai hupparissa voi olla etutasku tai vetoketju; mitat voi näyttää. Mitat ovat tavallisia unisex-mittoja: merkit eroavat muutamalla sentillä.",
+      "T-shirt or hoodie": "T-paita tai huppari",
+      "The front and the back, the sleeves and the hood of a garment in true size.": "Vaatteen etu- ja takapuoli, hihat ja huppu todellisessa koossa.",
+      "Garment": "Vaate",
+      "T-shirt": "T-paita",
+      "Sweatshirt": "Collegepaita",
+      "Hoodie": "Huppari",
+      "Size": "Koko",
+      "Front pocket": "Etutasku",
+      "Zip": "Vetoketju",
+      "View": "Näkymä",
+      "Front and back": "Edestä ja takaa",
+      "Front": "Etupuoli",
+      "Back": "Takapuoli",
+      "Objects on the sleeves": "Objekteja hihoissa",
+      "Objects on the hood": "Objekteja hupussa",
+      "Show the sizes": "Näytä mitat",
+      "Left sleeve": "Vasen hiha",
+      "Right sleeve": "Oikea hiha",
+      "Hood": "Huppu"
+    },
+    "zh": {
+      "T-shirts and hoodies": "T恤和卫衣",
+      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "在制作之前先看看图案在T恤、卫衣或连帽卫衣上的效果：视图 → 产品预览。前片和后片并排显示，按 XXS 到 XXXL 的实际尺寸和衣服的颜色绘制；把图纸中的对象拖到想要的位置，也可以放到袖子和帽子上，并为它们设置颜色。卫衣可以有前口袋或拉链；可以显示尺寸。这些是常见的男女通用尺寸：不同品牌会相差几厘米。",
+      "T-shirt or hoodie": "T恤或卫衣",
+      "The front and the back, the sleeves and the hood of a garment in true size.": "衣服的前片、后片、袖子和帽子，按实际尺寸绘制。",
+      "Garment": "衣服",
+      "T-shirt": "T恤",
+      "Sweatshirt": "卫衣",
+      "Hoodie": "连帽卫衣",
+      "Size": "尺码",
+      "Front pocket": "前口袋",
+      "Zip": "拉链",
+      "View": "视图",
+      "Front and back": "前面和后面",
+      "Front": "前面",
+      "Back": "后面",
+      "Objects on the sleeves": "袖子上的对象",
+      "Objects on the hood": "帽子上的对象",
+      "Show the sizes": "显示尺寸",
+      "Left sleeve": "左袖",
+      "Right sleeve": "右袖",
+      "Hood": "帽子"
+    },
+    "hi": {
+      "T-shirts and hoodies": "टी-शर्ट और हुडी",
+      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "बनाने से पहले डिज़ाइन को टी-शर्ट, स्वेटशर्ट या हुडी पर देखें: व्यू → उत्पाद पर पूर्वावलोकन। आगे और पीछे का हिस्सा साथ-साथ, XXS से XXXL तक असली आकार में, कपड़े के रंग में; ड्रॉइंग के ऑब्जेक्ट को उनकी जगह पर खींचें, आस्तीन और हुड पर भी, और उन्हें रंग दें। स्वेटशर्ट या हुडी में आगे जेब या ज़िप हो सकती है; माप दिखाए जा सकते हैं। ये आम यूनिसेक्स माप हैं: ब्रांड कुछ सेंटीमीटर अलग होते हैं।",
+      "T-shirt or hoodie": "टी-शर्ट या हुडी",
+      "The front and the back, the sleeves and the hood of a garment in true size.": "कपड़े का आगे और पीछे का हिस्सा, आस्तीन और हुड असली आकार में।",
+      "Garment": "कपड़ा",
+      "T-shirt": "टी-शर्ट",
+      "Sweatshirt": "स्वेटशर्ट",
+      "Hoodie": "हुडी",
+      "Size": "साइज़",
+      "Front pocket": "आगे की जेब",
+      "Zip": "ज़िप",
+      "View": "व्यू",
+      "Front and back": "आगे और पीछे",
+      "Front": "आगे",
+      "Back": "पीछे",
+      "Objects on the sleeves": "आस्तीन पर ऑब्जेक्ट",
+      "Objects on the hood": "हुड पर ऑब्जेक्ट",
+      "Show the sizes": "माप दिखाएँ",
+      "Left sleeve": "बाईं आस्तीन",
+      "Right sleeve": "दाईं आस्तीन",
+      "Hood": "हुड"
+    }
+  }
+}

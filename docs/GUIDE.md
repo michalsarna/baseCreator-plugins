@@ -11,6 +11,7 @@ A plugin is a **folder** with a `plugin.json` (the manifest) and the files it na
 - [5. Importers](#5-importers)
 - [6. Postprocessors](#6-postprocessors)
 - [7. Packs without code](#7-packs-without-code)
+- [7a. Product previews](#7a-product-previews)
 - [8. Testing](#8-testing)
 - [9. Rules and safety](#9-rules-and-safety)
 - [10. Sending it to the official list](#10-sending-it-to-the-official-list)
@@ -49,7 +50,8 @@ A plugin is a **folder** with a `plugin.json` (the manifest) and the files it na
 
   "importers":      [ { "id": "xy", "name": "XY points", "extensions": ["xy"], "script": "read.rhai" } ],
   "generators":     [ { "id": "holes", "name": "Holes", "description": "…", "script": "holes.rhai", "params": [ ] } ],
-  "postprocessors": [ { "id": "numbers", "name": "Number the lines", "description": "…", "script": "numbers.rhai" } ]
+  "postprocessors": [ { "id": "numbers", "name": "Number the lines", "description": "…", "script": "numbers.rhai" } ],
+  "mockups":        [ { "id": "shirt", "name": "T-shirt", "description": "…", "script": "shirt.rhai", "params": [ ] } ]
 }
 ```
 
@@ -77,6 +79,7 @@ function with a fixed name (the second parameter `ctx` may be left out):
 | importer | `fn read(text, ctx)` | the file as text | shapes |
 | generator | `fn generate(p, ctx)` | the values of the form (a map) | shapes |
 | postprocessor | `fn post(lines, ctx)` | the lines of the program (array of strings) | the new lines |
+| product preview | `fn mockup(p, ctx)` | the values of the form; `ctx.colour` is the colour of the product | `#{ panels: [...] }` ([7a](#7a-product-previews)) |
 
 `ctx` is `#{ app, area_w, area_h }`: the program (`"millcreator"`) and the work area in millimetres.
 
@@ -167,6 +170,50 @@ must say so in its `description`.
 
 See [`templates/pack`](../templates/pack).
 
+## 7a. Product previews
+
+(baseCreator 3.7.0; say `"min_base": "3.7.0"`.) A product preview shows the drawing on something it will be put on: a T-shirt,
+a mug, a bag. In LightCreator and PenCreator **View → Product preview…** opens a tab with the pieces of the product (the
+*panels*: the front, the back, a sleeve…) drawn by your script in true size, and the objects of the drawing on them. The person
+drags an object to its place or onto another panel, resizes it by a corner, turns it and gives it a colour; the form (`params`,
+as a generator's) and the colour of the product are beside the picture. Where the objects are is saved in the project; the
+drawing on the work area does not move.
+
+```rhai
+fn mockup(p, ctx) {
+    let body = polygon([[0.0, 0.0], [500.0, 0.0], [500.0, 700.0], [0.0, 700.0]]);
+    body.fill = ctx.colour;                      // the colour the person chose for the product
+    body.stroke = shade(ctx.colour, -0.4);       // a darker line
+    body.width = 1.2;                            // mm
+    let hem = line(0.0, 680.0, 500.0, 680.0);
+    hem.stroke = "#000000";
+    hem.dash = 3.0;                              // stitches: dashes of 3 mm
+    hem.opacity = 0.5;
+    #{ panels: [
+        #{ id: "front", name: "Front",
+           under: [body], over: [hem],           // drawn under and over the objects
+           area: [[20.0, 20.0], [480.0, 20.0], [480.0, 660.0], [20.0, 660.0]],   // where objects may go
+           anchor: [250.0, 220.0],               // where new objects go, and what they are measured from
+           dims: if p.dims { [dim(0.0, 700.0, 500.0, 700.0, -25.0)] } else { [] } },
+    ] }
+}
+```
+
+- A panel is in millimetres of its own, Y down. The panels are put in a row, their **y = 0 on one line** (a garment puts its
+  shoulders there). `id` is kept in the project (do not change it later); `name` is shown and can be translated in `texts`.
+- `under` and `over` are shapes made with the usual functions. A shape may have `fill` and `stroke` (`"#rrggbb"`, `"#rrggbbaa"` or
+  `"none"`), `width` (mm, 0.5 when not set), `dash` (mm) and `opacity` (0–1); a shape with neither colour is a black line. Closed
+  shapes are filled by the even-odd rule.
+- `area` is a polygon: an object whose middle is dropped inside it belongs to this panel; an object that sticks out of it is marked.
+  `anchor` is the middle of the area when left out.
+- `dim(x1, y1, x2, y2, offset)` is a length: the program writes it in centimetres or inches, `offset` mm to the left of the way from
+  the first point to the second (negative: to the right).
+- `shade(colour, k)` makes a colour lighter (`k` up to 1, white) or darker (down to -1, black); `lightness(colour)` is 0 (black) to
+  1 (white), to choose lines that show on a dark product.
+
+The checks run your script with the start values of the form, with every option of every choice and with every bool turned over, on a
+light and on a dark product. See [`plugins/garments`](../plugins/garments).
+
 ## 8. Testing
 
 1. In the programs: copy the folder to the plugins folder, **Reload plugins**, try it. Errors of a script are shown in the
@@ -180,7 +227,8 @@ See [`templates/pack`](../templates/pack).
    ```
 
    It loads the manifests, runs every generator (with its start values and with every option of every choice), every
-   postprocessor on a small program, and every importer on `tests/sample.<extension>`.
+   product preview (also with every bool turned over), every postprocessor on a small program, and every importer on
+   `tests/sample.<extension>`.
 3. `python3 tools/build_site.py --out /tmp/site` builds the zips and `index.json` exactly as the CI does.
 
 ## 9. Rules and safety

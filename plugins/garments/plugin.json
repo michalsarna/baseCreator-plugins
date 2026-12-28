@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "garments",
-  "name": "T-shirts and hoodies",
-  "version": "1.0.0",
+  "name": "T-shirts, bags, mugs and bottles",
+  "version": "1.1.0",
   "min_base": "3.7.0",
   "author": "Michał Sarna",
   "license": "MIT OR Apache-2.0",
-  "description": "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.",
+  "description": "See the design on a product before you make it: View → Product preview. T-shirts, sweatshirts and hoodies from XXS to XXXL with their sleeves, hood, pocket and zip; tote, drawstring and paper bags; mugs, thermal, sports, wine and beer bottles, also with the surface round them unrolled. Everything is in true size and in the colour you choose, the front and the back side by side; drag the objects of the drawing where they go and give them their colours. The sizes can be shown. They are typical ones: makes differ a little.",
   "programs": [
     "lightcreator",
     "pencreator"
@@ -104,12 +104,173 @@
           "default": false
         }
       ]
+    },
+    {
+      "id": "bag",
+      "name": "Bag",
+      "description": "The front and the back of a bag in true size.",
+      "script": "bag.rhai",
+      "params": [
+        {
+          "id": "bag",
+          "label": "Bag",
+          "kind": "choice",
+          "default": "Tote bag",
+          "options": [
+            "Tote bag",
+            "Drawstring bag",
+            "Paper bag"
+          ]
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "kind": "choice",
+          "default": "Medium",
+          "options": [
+            "Small",
+            "Medium",
+            "Large"
+          ]
+        },
+        {
+          "id": "long",
+          "label": "Long handles",
+          "kind": "bool",
+          "default": true,
+          "show": {
+            "bag": [
+              "Tote bag"
+            ]
+          }
+        },
+        {
+          "id": "view",
+          "label": "View",
+          "kind": "choice",
+          "default": "Front and back",
+          "options": [
+            "Front and back",
+            "Front",
+            "Back"
+          ]
+        },
+        {
+          "id": "dims",
+          "label": "Show the sizes",
+          "kind": "bool",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "mug",
+      "name": "Mug",
+      "description": "Both sides of a mug in true size, and the surface round it unrolled. The objects are not bent round the mug.",
+      "script": "drinkware.rhai",
+      "params": [
+        {
+          "id": "mug",
+          "label": "Mug",
+          "kind": "choice",
+          "default": "Classic mug",
+          "options": [
+            "Classic mug",
+            "Large mug",
+            "Enamel mug",
+            "Espresso cup"
+          ]
+        },
+        {
+          "id": "view",
+          "label": "View",
+          "kind": "choice",
+          "default": "Front and back",
+          "options": [
+            "Front and back",
+            "Front",
+            "Back"
+          ]
+        },
+        {
+          "id": "unrolled",
+          "label": "Unrolled surface",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "id": "dims",
+          "label": "Show the sizes",
+          "kind": "bool",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "bottle",
+      "name": "Bottle",
+      "description": "Both sides of a bottle in true size, and the surface round it unrolled. The objects are not bent round the bottle.",
+      "script": "drinkware.rhai",
+      "params": [
+        {
+          "id": "bottle",
+          "label": "Bottle",
+          "kind": "choice",
+          "default": "Thermal bottle",
+          "options": [
+            "Thermal bottle",
+            "Sports bottle",
+            "Wine bottle",
+            "Beer bottle"
+          ]
+        },
+        {
+          "id": "volume",
+          "label": "Volume",
+          "kind": "choice",
+          "default": "500 ml",
+          "options": [
+            "500 ml",
+            "750 ml",
+            "1000 ml"
+          ],
+          "show": {
+            "bottle": [
+              "Thermal bottle",
+              "Sports bottle"
+            ]
+          }
+        },
+        {
+          "id": "view",
+          "label": "View",
+          "kind": "choice",
+          "default": "Front and back",
+          "options": [
+            "Front and back",
+            "Front",
+            "Back"
+          ]
+        },
+        {
+          "id": "unrolled",
+          "label": "Unrolled surface",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "id": "dims",
+          "label": "Show the sizes",
+          "kind": "bool",
+          "default": false
+        }
+      ]
     }
   ],
   "texts": {
     "pl": {
-      "T-shirts and hoodies": "Koszulki i bluzy",
-      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Zobacz projekt na koszulce, bluzie lub bluzie z kapturem, zanim go zrobisz: Widok → Podgląd na produkcie. Przód i tył obok siebie, w prawdziwym rozmiarze od XXS do XXXL, w kolorze ubrania; przeciągnij obiekty rysunku tam, gdzie mają być, także na rękawy i kaptur, i nadaj im kolory. Bluza może mieć kieszeń z przodu albo zamek; można pokazać wymiary. To typowe wymiary unisex: marki różnią się o kilka centymetrów.",
+      "T-shirts, bags, mugs and bottles": "Koszulki, torby, kubki i butelki",
+      "See the design on a product before you make it: View → Product preview. T-shirts, sweatshirts and hoodies from XXS to XXXL with their sleeves, hood, pocket and zip; tote, drawstring and paper bags; mugs, thermal, sports, wine and beer bottles, also with the surface round them unrolled. Everything is in true size and in the colour you choose, the front and the back side by side; drag the objects of the drawing where they go and give them their colours. The sizes can be shown. They are typical ones: makes differ a little.": "Zobacz projekt na produkcie, zanim go zrobisz: Widok → Podgląd na produkcie. Koszulki i bluzy od XXS do XXXL z rękawami, kapturem, kieszenią i zamkiem; torby bawełniane, worki ze sznurkiem i torby papierowe; kubki, butelki termiczne, sportowe, po winie i po piwie, także z rozwiniętą powierzchnią boczną. Wszystko w prawdziwym rozmiarze i w wybranym kolorze, przód i tył obok siebie; przeciągnij obiekty rysunku tam, gdzie mają być, i nadaj im kolory. Można pokazać wymiary. To typowe wymiary: produkty różnych marek trochę się różnią.",
       "T-shirt or hoodie": "Koszulka lub bluza",
       "The front and the back, the sleeves and the hood of a garment in true size.": "Przód i tył, rękawy i kaptur ubrania w prawdziwym rozmiarze.",
       "Garment": "Ubranie",
@@ -128,11 +289,34 @@
       "Show the sizes": "Pokaż wymiary",
       "Left sleeve": "Lewy rękaw",
       "Right sleeve": "Prawy rękaw",
-      "Hood": "Kaptur"
+      "Hood": "Kaptur",
+      "Bag": "Torba",
+      "The front and the back of a bag in true size.": "Przód i tył torby w prawdziwym rozmiarze.",
+      "Tote bag": "Torba bawełniana",
+      "Drawstring bag": "Worek ze sznurkiem",
+      "Paper bag": "Torba papierowa",
+      "Small": "Mała",
+      "Medium": "Średnia",
+      "Large": "Duża",
+      "Long handles": "Długie uchwyty",
+      "Mug": "Kubek",
+      "Both sides of a mug in true size, and the surface round it unrolled. The objects are not bent round the mug.": "Obie strony kubka w prawdziwym rozmiarze oraz jego rozwinięta powierzchnia boczna. Obiekty nie są zaginane wokół kubka.",
+      "Classic mug": "Kubek klasyczny",
+      "Large mug": "Kubek duży",
+      "Enamel mug": "Kubek emaliowany",
+      "Espresso cup": "Filiżanka do espresso",
+      "Unrolled surface": "Rozwinięta powierzchnia",
+      "Bottle": "Butelka",
+      "Both sides of a bottle in true size, and the surface round it unrolled. The objects are not bent round the bottle.": "Obie strony butelki w prawdziwym rozmiarze oraz jej rozwinięta powierzchnia boczna. Obiekty nie są zaginane wokół butelki.",
+      "Thermal bottle": "Butelka termiczna",
+      "Sports bottle": "Butelka sportowa",
+      "Wine bottle": "Butelka na wino",
+      "Beer bottle": "Butelka na piwo",
+      "Volume": "Pojemność"
     },
     "de": {
-      "T-shirts and hoodies": "T-Shirts und Hoodies",
-      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Sehen Sie das Motiv auf einem T-Shirt, Sweatshirt oder Hoodie, bevor Sie es machen: Ansicht → Produktvorschau. Vorder- und Rückseite nebeneinander, in echter Größe von XXS bis XXXL, in der Farbe des Kleidungsstücks; ziehen Sie die Objekte der Zeichnung an ihren Platz, auch auf die Ärmel und die Kapuze, und geben Sie ihnen Farben. Ein Sweatshirt oder Hoodie kann eine Fronttasche oder einen Reißverschluss haben; die Maße lassen sich zeigen. Es sind übliche Unisex-Maße: Marken weichen um einige Zentimeter ab.",
+      "T-shirts, bags, mugs and bottles": "T-Shirts, Taschen, Tassen und Flaschen",
+      "See the design on a product before you make it: View → Product preview. T-shirts, sweatshirts and hoodies from XXS to XXXL with their sleeves, hood, pocket and zip; tote, drawstring and paper bags; mugs, thermal, sports, wine and beer bottles, also with the surface round them unrolled. Everything is in true size and in the colour you choose, the front and the back side by side; drag the objects of the drawing where they go and give them their colours. The sizes can be shown. They are typical ones: makes differ a little.": "Sehen Sie das Motiv auf einem Produkt, bevor Sie es machen: Ansicht → Produktvorschau. T-Shirts, Sweatshirts und Hoodies von XXS bis XXXL mit Ärmeln, Kapuze, Tasche und Reißverschluss; Stofftaschen, Turnbeutel und Papiertaschen; Tassen, Thermo-, Sport-, Wein- und Bierflaschen, auch mit abgewickelter Mantelfläche. Alles in echter Größe und in der gewählten Farbe, Vorder- und Rückseite nebeneinander; ziehen Sie die Objekte der Zeichnung an ihren Platz und geben Sie ihnen Farben. Die Maße lassen sich zeigen. Es sind übliche Maße: Marken weichen etwas ab.",
       "T-shirt or hoodie": "T-Shirt oder Hoodie",
       "The front and the back, the sleeves and the hood of a garment in true size.": "Vorder- und Rückseite, Ärmel und Kapuze eines Kleidungsstücks in echter Größe.",
       "Garment": "Kleidungsstück",
@@ -151,11 +335,34 @@
       "Show the sizes": "Maße zeigen",
       "Left sleeve": "Linker Ärmel",
       "Right sleeve": "Rechter Ärmel",
-      "Hood": "Kapuze"
+      "Hood": "Kapuze",
+      "Bag": "Tasche",
+      "The front and the back of a bag in true size.": "Vorder- und Rückseite einer Tasche in echter Größe.",
+      "Tote bag": "Stofftasche",
+      "Drawstring bag": "Turnbeutel",
+      "Paper bag": "Papiertasche",
+      "Small": "Klein",
+      "Medium": "Mittel",
+      "Large": "Groß",
+      "Long handles": "Lange Henkel",
+      "Mug": "Tasse",
+      "Both sides of a mug in true size, and the surface round it unrolled. The objects are not bent round the mug.": "Beide Seiten einer Tasse in echter Größe und ihre abgewickelte Mantelfläche. Die Objekte werden nicht um die Tasse gebogen.",
+      "Classic mug": "Klassische Tasse",
+      "Large mug": "Große Tasse",
+      "Enamel mug": "Emailletasse",
+      "Espresso cup": "Espressotasse",
+      "Unrolled surface": "Abgewickelte Fläche",
+      "Bottle": "Flasche",
+      "Both sides of a bottle in true size, and the surface round it unrolled. The objects are not bent round the bottle.": "Beide Seiten einer Flasche in echter Größe und ihre abgewickelte Mantelfläche. Die Objekte werden nicht um die Flasche gebogen.",
+      "Thermal bottle": "Thermoflasche",
+      "Sports bottle": "Sportflasche",
+      "Wine bottle": "Weinflasche",
+      "Beer bottle": "Bierflasche",
+      "Volume": "Volumen"
     },
     "it": {
-      "T-shirts and hoodies": "T-shirt e felpe",
-      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Guarda il disegno su una T-shirt, una felpa o una felpa con cappuccio prima di realizzarlo: Visualizza → Anteprima sul prodotto. Davanti e dietro affiancati, in dimensione reale da XXS a XXXL, nel colore del capo; trascina gli oggetti del disegno al loro posto, anche sulle maniche e sul cappuccio, e dai loro i colori. Una felpa può avere una tasca davanti o una cerniera; le misure si possono mostrare. Sono misure unisex tipiche: le marche differiscono di qualche centimetro.",
+      "T-shirts, bags, mugs and bottles": "T-shirt, borse, tazze e bottiglie",
+      "See the design on a product before you make it: View → Product preview. T-shirts, sweatshirts and hoodies from XXS to XXXL with their sleeves, hood, pocket and zip; tote, drawstring and paper bags; mugs, thermal, sports, wine and beer bottles, also with the surface round them unrolled. Everything is in true size and in the colour you choose, the front and the back side by side; drag the objects of the drawing where they go and give them their colours. The sizes can be shown. They are typical ones: makes differ a little.": "Guarda il disegno su un prodotto prima di realizzarlo: Visualizza → Anteprima sul prodotto. T-shirt e felpe da XXS a XXXL con maniche, cappuccio, tasca e cerniera; borse di tela, sacche con coulisse e buste di carta; tazze, bottiglie termiche, sportive, da vino e da birra, anche con la superficie laterale srotolata. Tutto in dimensione reale e nel colore scelto, davanti e dietro affiancati; trascina gli oggetti del disegno al loro posto e dai loro i colori. Le misure si possono mostrare. Sono misure tipiche: le marche differiscono un poco.",
       "T-shirt or hoodie": "T-shirt o felpa",
       "The front and the back, the sleeves and the hood of a garment in true size.": "Il davanti e il dietro, le maniche e il cappuccio di un capo in dimensione reale.",
       "Garment": "Capo",
@@ -174,11 +381,34 @@
       "Show the sizes": "Mostra le misure",
       "Left sleeve": "Manica sinistra",
       "Right sleeve": "Manica destra",
-      "Hood": "Cappuccio"
+      "Hood": "Cappuccio",
+      "Bag": "Borsa",
+      "The front and the back of a bag in true size.": "Il davanti e il dietro di una borsa in dimensione reale.",
+      "Tote bag": "Borsa di tela",
+      "Drawstring bag": "Sacca con coulisse",
+      "Paper bag": "Busta di carta",
+      "Small": "Piccola",
+      "Medium": "Media",
+      "Large": "Grande",
+      "Long handles": "Manici lunghi",
+      "Mug": "Tazza",
+      "Both sides of a mug in true size, and the surface round it unrolled. The objects are not bent round the mug.": "I due lati di una tazza in dimensione reale e la sua superficie laterale srotolata. Gli oggetti non vengono curvati attorno alla tazza.",
+      "Classic mug": "Tazza classica",
+      "Large mug": "Tazza grande",
+      "Enamel mug": "Tazza smaltata",
+      "Espresso cup": "Tazzina da espresso",
+      "Unrolled surface": "Superficie srotolata",
+      "Bottle": "Bottiglia",
+      "Both sides of a bottle in true size, and the surface round it unrolled. The objects are not bent round the bottle.": "I due lati di una bottiglia in dimensione reale e la sua superficie laterale srotolata. Gli oggetti non vengono curvati attorno alla bottiglia.",
+      "Thermal bottle": "Bottiglia termica",
+      "Sports bottle": "Bottiglia sportiva",
+      "Wine bottle": "Bottiglia da vino",
+      "Beer bottle": "Bottiglia da birra",
+      "Volume": "Volume"
     },
     "fi": {
-      "T-shirts and hoodies": "T-paidat ja hupparit",
-      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "Katso kuva T-paidalla, collegepaidalla tai hupparilla ennen kuin teet sen: Näytä → Esikatselu tuotteella. Etu- ja takapuoli vierekkäin, todellisessa koossa XXS:stä XXXL:ään, vaatteen värisenä; vedä piirroksen objektit paikoilleen, myös hihoihin ja hupulle, ja anna niille värit. Collegepaidassa tai hupparissa voi olla etutasku tai vetoketju; mitat voi näyttää. Mitat ovat tavallisia unisex-mittoja: merkit eroavat muutamalla sentillä.",
+      "T-shirts, bags, mugs and bottles": "T-paidat, kassit, mukit ja pullot",
+      "See the design on a product before you make it: View → Product preview. T-shirts, sweatshirts and hoodies from XXS to XXXL with their sleeves, hood, pocket and zip; tote, drawstring and paper bags; mugs, thermal, sports, wine and beer bottles, also with the surface round them unrolled. Everything is in true size and in the colour you choose, the front and the back side by side; drag the objects of the drawing where they go and give them their colours. The sizes can be shown. They are typical ones: makes differ a little.": "Katso kuva tuotteella ennen kuin teet sen: Näytä → Esikatselu tuotteella. T-paidat, collegepaidat ja hupparit XXS:stä XXXL:ään hihoineen, huppuineen, taskuineen ja vetoketjuineen; kangaskassit, jumppapussit ja paperikassit; mukit sekä termos-, urheilu-, viini- ja olutpullot, myös vaippapinta auki levitettynä. Kaikki todellisessa koossa ja valitussa värissä, etu- ja takapuoli vierekkäin; vedä piirroksen objektit paikoilleen ja anna niille värit. Mitat voi näyttää. Mitat ovat tavallisia: merkit eroavat hieman.",
       "T-shirt or hoodie": "T-paita tai huppari",
       "The front and the back, the sleeves and the hood of a garment in true size.": "Vaatteen etu- ja takapuoli, hihat ja huppu todellisessa koossa.",
       "Garment": "Vaate",
@@ -197,11 +427,34 @@
       "Show the sizes": "Näytä mitat",
       "Left sleeve": "Vasen hiha",
       "Right sleeve": "Oikea hiha",
-      "Hood": "Huppu"
+      "Hood": "Huppu",
+      "Bag": "Kassi",
+      "The front and the back of a bag in true size.": "Kassin etu- ja takapuoli todellisessa koossa.",
+      "Tote bag": "Kangaskassi",
+      "Drawstring bag": "Jumppapussi",
+      "Paper bag": "Paperikassi",
+      "Small": "Pieni",
+      "Medium": "Keskikokoinen",
+      "Large": "Suuri",
+      "Long handles": "Pitkät kahvat",
+      "Mug": "Muki",
+      "Both sides of a mug in true size, and the surface round it unrolled. The objects are not bent round the mug.": "Mukin molemmat puolet todellisessa koossa ja sen vaippapinta auki levitettynä. Objekteja ei taivuteta mukin ympärille.",
+      "Classic mug": "Klassinen muki",
+      "Large mug": "Suuri muki",
+      "Enamel mug": "Emalimuki",
+      "Espresso cup": "Espressokuppi",
+      "Unrolled surface": "Levitetty pinta",
+      "Bottle": "Pullo",
+      "Both sides of a bottle in true size, and the surface round it unrolled. The objects are not bent round the bottle.": "Pullon molemmat puolet todellisessa koossa ja sen vaippapinta auki levitettynä. Objekteja ei taivuteta pullon ympärille.",
+      "Thermal bottle": "Termospullo",
+      "Sports bottle": "Urheilupullo",
+      "Wine bottle": "Viinipullo",
+      "Beer bottle": "Olutpullo",
+      "Volume": "Tilavuus"
     },
     "zh": {
-      "T-shirts and hoodies": "T恤和卫衣",
-      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "在制作之前先看看图案在T恤、卫衣或连帽卫衣上的效果：视图 → 产品预览。前片和后片并排显示，按 XXS 到 XXXL 的实际尺寸和衣服的颜色绘制；把图纸中的对象拖到想要的位置，也可以放到袖子和帽子上，并为它们设置颜色。卫衣可以有前口袋或拉链；可以显示尺寸。这些是常见的男女通用尺寸：不同品牌会相差几厘米。",
+      "T-shirts, bags, mugs and bottles": "T恤、包袋、马克杯和瓶子",
+      "See the design on a product before you make it: View → Product preview. T-shirts, sweatshirts and hoodies from XXS to XXXL with their sleeves, hood, pocket and zip; tote, drawstring and paper bags; mugs, thermal, sports, wine and beer bottles, also with the surface round them unrolled. Everything is in true size and in the colour you choose, the front and the back side by side; drag the objects of the drawing where they go and give them their colours. The sizes can be shown. They are typical ones: makes differ a little.": "在制作之前先看看图案在产品上的效果：视图 → 产品预览。XXS 到 XXXL 的T恤、卫衣和连帽卫衣，带袖子、帽子、口袋和拉链；帆布袋、束口袋和纸袋；马克杯、保温瓶、运动水瓶、葡萄酒瓶和啤酒瓶，还可以显示展开的侧面。全部按实际尺寸和所选颜色绘制，正面和背面并排显示；把图纸中的对象拖到想要的位置，并为它们设置颜色。可以显示尺寸。这些是常见尺寸：不同品牌会略有差别。",
       "T-shirt or hoodie": "T恤或卫衣",
       "The front and the back, the sleeves and the hood of a garment in true size.": "衣服的前片、后片、袖子和帽子，按实际尺寸绘制。",
       "Garment": "衣服",
@@ -220,11 +473,34 @@
       "Show the sizes": "显示尺寸",
       "Left sleeve": "左袖",
       "Right sleeve": "右袖",
-      "Hood": "帽子"
+      "Hood": "帽子",
+      "Bag": "包袋",
+      "The front and the back of a bag in true size.": "包袋的正面和背面，按实际尺寸绘制。",
+      "Tote bag": "帆布袋",
+      "Drawstring bag": "束口袋",
+      "Paper bag": "纸袋",
+      "Small": "小",
+      "Medium": "中",
+      "Large": "大",
+      "Long handles": "长提手",
+      "Mug": "马克杯",
+      "Both sides of a mug in true size, and the surface round it unrolled. The objects are not bent round the mug.": "马克杯的两面（按实际尺寸）以及展开的侧面。对象不会沿杯身弯曲。",
+      "Classic mug": "经典马克杯",
+      "Large mug": "大马克杯",
+      "Enamel mug": "搪瓷杯",
+      "Espresso cup": "浓缩咖啡杯",
+      "Unrolled surface": "展开的侧面",
+      "Bottle": "瓶子",
+      "Both sides of a bottle in true size, and the surface round it unrolled. The objects are not bent round the bottle.": "瓶子的两面（按实际尺寸）以及展开的侧面。对象不会沿瓶身弯曲。",
+      "Thermal bottle": "保温瓶",
+      "Sports bottle": "运动水瓶",
+      "Wine bottle": "葡萄酒瓶",
+      "Beer bottle": "啤酒瓶",
+      "Volume": "容量"
     },
     "hi": {
-      "T-shirts and hoodies": "टी-शर्ट और हुडी",
-      "See the design on a T-shirt, a sweatshirt or a hoodie before you make it: View → Product preview. The front and the back side by side, in true size from XXS to XXXL, in the colour of the garment; drag the objects of the drawing where they go, also onto the sleeves and the hood, and give them their colours. A sweatshirt or a hoodie may have a front pocket or a zip; the sizes can be shown. The measures are typical unisex ones: makes differ by a few centimetres.": "बनाने से पहले डिज़ाइन को टी-शर्ट, स्वेटशर्ट या हुडी पर देखें: व्यू → उत्पाद पर पूर्वावलोकन। आगे और पीछे का हिस्सा साथ-साथ, XXS से XXXL तक असली आकार में, कपड़े के रंग में; ड्रॉइंग के ऑब्जेक्ट को उनकी जगह पर खींचें, आस्तीन और हुड पर भी, और उन्हें रंग दें। स्वेटशर्ट या हुडी में आगे जेब या ज़िप हो सकती है; माप दिखाए जा सकते हैं। ये आम यूनिसेक्स माप हैं: ब्रांड कुछ सेंटीमीटर अलग होते हैं।",
+      "T-shirts, bags, mugs and bottles": "टी-शर्ट, बैग, मग और बोतलें",
+      "See the design on a product before you make it: View → Product preview. T-shirts, sweatshirts and hoodies from XXS to XXXL with their sleeves, hood, pocket and zip; tote, drawstring and paper bags; mugs, thermal, sports, wine and beer bottles, also with the surface round them unrolled. Everything is in true size and in the colour you choose, the front and the back side by side; drag the objects of the drawing where they go and give them their colours. The sizes can be shown. They are typical ones: makes differ a little.": "बनाने से पहले डिज़ाइन को उत्पाद पर देखें: व्यू → उत्पाद पर पूर्वावलोकन। XXS से XXXL तक टी-शर्ट, स्वेटशर्ट और हुडी, आस्तीन, हुड, जेब और ज़िप के साथ; कपड़े के थैले, डोरी वाले बैग और कागज़ के बैग; मग, थर्मल, स्पोर्ट्स, वाइन और बीयर की बोतलें, खुली हुई सतह के साथ भी। सब कुछ असली आकार और चुने हुए रंग में, आगे और पीछे साथ-साथ; ड्रॉइंग के ऑब्जेक्ट को उनकी जगह पर खींचें और उन्हें रंग दें। माप दिखाए जा सकते हैं। ये आम माप हैं: ब्रांड थोड़े अलग होते हैं।",
       "T-shirt or hoodie": "टी-शर्ट या हुडी",
       "The front and the back, the sleeves and the hood of a garment in true size.": "कपड़े का आगे और पीछे का हिस्सा, आस्तीन और हुड असली आकार में।",
       "Garment": "कपड़ा",
@@ -243,7 +519,30 @@
       "Show the sizes": "माप दिखाएँ",
       "Left sleeve": "बाईं आस्तीन",
       "Right sleeve": "दाईं आस्तीन",
-      "Hood": "हुड"
+      "Hood": "हुड",
+      "Bag": "बैग",
+      "The front and the back of a bag in true size.": "बैग का आगे और पीछे का हिस्सा असली आकार में।",
+      "Tote bag": "कपड़े का थैला",
+      "Drawstring bag": "डोरी वाला बैग",
+      "Paper bag": "कागज़ का बैग",
+      "Small": "छोटा",
+      "Medium": "मध्यम",
+      "Large": "बड़ा",
+      "Long handles": "लंबे हैंडल",
+      "Mug": "मग",
+      "Both sides of a mug in true size, and the surface round it unrolled. The objects are not bent round the mug.": "मग के दोनों ओर असली आकार में और उसकी खुली हुई सतह। ऑब्जेक्ट मग के चारों ओर मोड़े नहीं जाते।",
+      "Classic mug": "क्लासिक मग",
+      "Large mug": "बड़ा मग",
+      "Enamel mug": "इनेमल मग",
+      "Espresso cup": "एस्प्रेसो कप",
+      "Unrolled surface": "खुली हुई सतह",
+      "Bottle": "बोतल",
+      "Both sides of a bottle in true size, and the surface round it unrolled. The objects are not bent round the bottle.": "बोतल के दोनों ओर असली आकार में और उसकी खुली हुई सतह। ऑब्जेक्ट बोतल के चारों ओर मोड़े नहीं जाते।",
+      "Thermal bottle": "थर्मल बोतल",
+      "Sports bottle": "स्पोर्ट्स बोतल",
+      "Wine bottle": "वाइन की बोतल",
+      "Beer bottle": "बीयर की बोतल",
+      "Volume": "मात्रा"
     }
   }
 }

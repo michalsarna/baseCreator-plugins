@@ -43,7 +43,7 @@ See the table on **https://michalsarna.github.io/baseCreator-plugins/** (built f
 | [`pcb-kicad`](plugins/pcb-kicad) | circuit boards: a KiCad board (`.kicad_pcb`): outline, copper, holes, silkscreen in one go (needs baseCreator 1.15.0) |
 | [`pcb-eagle`](plugins/pcb-eagle) | circuit boards: an EAGLE / Fusion Electronics board (`.brd`) (needs baseCreator 1.6.0) |
 | [`pcb-easyeda`](plugins/pcb-easyeda) | circuit boards: an EasyEDA Standard PCB document (`.json`) (needs baseCreator 1.6.0) |
-| [`garments`](plugins/garments) | (LightCreator and PenCreator) the drawing on a T-shirt, a sweatshirt or a hoodie (with a front pocket or a zip) before you make it: front and back side by side in true size XXS–XXXL, the sleeves and the hood, the colours of the garment and of every object, the sizes shown (needs baseCreator 3.7.0) |
+| [`garments`](plugins/garments) | (LightCreator and PenCreator) the drawing on a product before you make it: T-shirts, sweatshirts and hoodies (XXS–XXXL, a front pocket or a zip, the sleeves and the hood), tote, drawstring and paper bags, mugs, thermal, sports, wine and beer bottles (also with the surface round them unrolled); front and back side by side in true size, the colours of the product and of every object, the sizes shown (needs baseCreator 3.7.0) |
 | [`fractals`](plugins/fractals) | Sierpinski triangle and carpet, Koch snowflake, Hilbert and dragon curves, Pythagoras tree |
 | [`shape-generators`](plugins/shape-generators) | holes on a circle, a spur gear |
 | [`xy-points-importer`](plugins/xy-points-importer) | reads text files of `x,y` points |

@@ -63,7 +63,7 @@ works, send it here as a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)). Ques
 ## Po polsku
 
 To oficjalna lista wtyczek do LightCreatora, MillCreatora, PenCreatora i BaseCreatora. W programie otwórz **Settings → Plugins… →
-Official plugins** i naciśnij **Check for updates**: zobaczysz wszystkie wtyczki (np. **Koszulki i bluzy**: projekt na koszulce lub bluzie, Widok → Podgląd na produkcie) (także dla innych programów), a
+Official plugins** i naciśnij **Check for updates**: zobaczysz wszystkie wtyczki (np. **Koszulki, torby, kubki i butelki**: projekt na produkcie, Widok → Podgląd na produkcie) (także dla innych programów), a
 **Install** pobiera wtyczkę (z sumą kontrolną) do wspólnego folderu wszystkich programów, **Update** aktualizuje. Sprawdzanie
 aktualizacji przy starcie jest domyślnie wyłączone.
 
